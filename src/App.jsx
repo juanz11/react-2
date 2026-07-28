@@ -24,7 +24,7 @@ export default function App() {
 
   let view = null;
   if (BESPOKE[sel]) view = BESPOKE[sel].render();
-  else if (CONFIGS[sel]) view = <ModuleConsole config={CONFIGS[sel]} />;
+  else if (CONFIGS[sel]) view = <ModuleConsole key={sel} config={CONFIGS[sel]} />;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
