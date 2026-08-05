@@ -1,7 +1,7 @@
 (function(){ var root = window.TR3S_I18N = window.TR3S_I18N || {}; root['zh-CN'] = Object.assign(root['zh-CN'] || {}, {
   code:'zh-CN', label:'中文', name:'简体中文',
   common:{ close:'关闭', required:'请填写必填字段。', invalidEmail:'请输入有效的电子邮箱。', loading:'查询中…', success:'已收到申请', submit:'提交', explore:'查看服务', viewAll:'查看全部', placeholderNote:'参考数值 — 运营数据待确认。', signin:'登录', quote:'获取报价', track:'查询运单', lang:'语言' },
-  nav:{ home:'首页', services:'服务', track:'运单追踪', quote:'报价', pickup:'预约取件', coverage:'服务范围', how:'运作流程', about:'关于我们', contact:'联系我们', faq:'常见问题' },
+  nav:{ home:'首页', services:'服务', track:'运单追踪', quote:'报价', pickup:'预约取件', coverage:'服务范围', how:'运作流程', about:'关于我们', contact:'联系我们', faq:'常见问题', login:'登录' },
   home:{
     eyebrow:'物流解决方案 · 美国 · 波多黎各 · 多米尼加共和国',
     title:'每条线路，尽在掌控', sub:'我们统筹、运输并确认您的每一批货物，全程保持可视化。',
@@ -135,6 +135,15 @@
         {q:'可以寄送生鲜吗？',a:'仅限运营团队事先批准的线路与条件。'}
       ]}
     ]
+  },
+  log:{
+    title:'登录', sub:'登录账户以管理运单、线路与单据。',
+    email:'电子邮箱', emailPh:'name@company.com',
+    password:'密码', passwordPh:'••••••••',
+    remember:'记住我', forgot:'忘记密码？',
+    signinBtn:'登录', noAccount:'没有账户？', createLink:'创建账户',
+    errEmail:'请输入有效的电子邮箱。', errPass:'密码至少需要 8 个字符。',
+    success:'登录成功。欢迎访问 TR3SLOG。'
   },
   foot:{
     tagline:'TR3SLOG 以安全、可视、高效的物流解决方案连接线路、货物与目的地。',

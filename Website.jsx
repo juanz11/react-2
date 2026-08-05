@@ -27,7 +27,7 @@ const TECH_ICONS = [
 ];
 
 const NAV_KEYS = ['home', 'services', 'track', 'coverage', 'about', 'contact'];
-const ALL_KEYS = ['home', 'services', 'track', 'quote', 'pickup', 'coverage', 'how', 'about', 'contact', 'faq'];
+const ALL_KEYS = ['home', 'services', 'track', 'quote', 'pickup', 'coverage', 'how', 'about', 'contact', 'faq', 'login'];
 const TIMELINE_CURRENT = 3;
 const ERR_BORDER = '#E0A0A0';
 const INITIALS = ['US', 'PR', 'RD', 'VE'];
@@ -38,6 +38,7 @@ const labelStyle = { display: 'block', fontSize: 11, fontWeight: 600, letterSpac
 const field = invalid => ({ width: '100%', padding: '14px 15px', border: `1.5px solid ${invalid ? ERR_BORDER : C.border}`, borderRadius: 11, background: C.bg, fontSize: 15, color: C.navy, outline: 'none', font: 'inherit' });
 const h2Style = { fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 38, lineHeight: 1.16, letterSpacing: '-.02em', margin: 0 };
 const cardBox = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 18 };
+const linkBtn = { background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontSize: 14, fontWeight: 600, color: C.blue, textDecoration: 'none' };
 
 function Icon({ spec, color, size = 20 }) {
   return (
@@ -132,6 +133,11 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
   const [contError, setContError] = useState('');
   const [contSent, setContSent] = useState(false);
 
+  const [lEmail, setLEmail] = useState('');
+  const [lPass, setLPass] = useState('');
+  const [lRemember, setLRemember] = useState(true);
+  const [lError, setLError] = useState('');
+
   const [faqOpen, setFaqOpen] = useState('0-0');
   const [legal, setLegal] = useState(null);
   const [toast, setToast] = useState('');
@@ -146,6 +152,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
   const trk = t.trk || {};
   const cov = t.cov || {};
   const foot = t.foot || {};
+  const log = t.log || {};
 
   useEffect(() => {
     if (langProp) return;
@@ -819,6 +826,52 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
     );
   };
 
+  const loginPage = () => {
+    const lo = log;
+    const emailBad = !/\S+@\S+\.\S+/.test(lEmail);
+    const passBad = lPass.length < 8;
+    const onSubmit = () => {
+      if (emailBad) { setLError(lo.errEmail || common.invalidEmail); return; }
+      if (passBad) { setLError(lo.errPass || 'La contraseña debe tener al menos 8 caracteres.'); return; }
+      setLError('');
+      showToast(lo.success || 'Sesión iniciada');
+    };
+    return (
+      <div>
+        <DarkHeader title={lo.title || common.signin} sub={lo.sub} />
+        <section style={{ background: C.bg, padding: '56px 32px 96px' }}>
+          <div style={{ ...wrap, maxWidth: 460 }}>
+            <div style={{ ...cardBox, padding: 36 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                <label>
+                  <span style={labelStyle}>{lo.email || 'Correo electrónico'}</span>
+                  <input type="email" value={lEmail} onChange={e => setLEmail(e.target.value)} placeholder={lo.emailPh || 'nombre@empresa.com'} style={field(lError && emailBad)} />
+                </label>
+                <label>
+                  <span style={labelStyle}>{lo.password || 'Contraseña'}</span>
+                  <input type="password" value={lPass} onChange={e => setLPass(e.target.value)} placeholder={lo.passwordPh || '••••••••'} style={field(lError && passBad)} />
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 14, color: C.text }}>
+                    <input type="checkbox" checked={lRemember} onChange={e => setLRemember(e.target.checked)} style={{ width: 18, height: 18, accentColor: C.blue, cursor: 'pointer' }} />
+                    {lo.remember || 'Recordarme'}
+                  </label>
+                  <button type="button" onClick={() => go('contact')} style={{ ...linkBtn, marginLeft: 'auto' }}>{lo.forgot || '¿Olvidó su contraseña?'}</button>
+                </div>
+                {lError && <InlineError text={lError} />}
+                <button type="button" onClick={onSubmit} style={{ ...primaryBtn, padding: 16, marginTop: 4 }}>{lo.signinBtn || common.signin}</button>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', fontSize: 14, color: C.text }}>
+                  <span>{lo.noAccount || '¿No tiene cuenta?'}</span>
+                  <button type="button" onClick={() => go('contact')} style={linkBtn}>{lo.createLink || 'Crear cuenta'}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
   const faqPage = () => {
     const faq = t.faq || {};
     return (
@@ -855,7 +908,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
 
   const pages = {
     home: homePage, services: servicesPage, track: trackPage, quote: quotePage, pickup: pickupPage,
-    coverage: coveragePage, how: howPage, about: aboutPage, contact: contactPage, faq: faqPage
+    coverage: coveragePage, how: howPage, about: aboutPage, contact: contactPage, faq: faqPage, login: loginPage
   };
 
   return (
@@ -875,7 +928,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
             })}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' }}>
-            <button type="button" style={{ ...outlineBtn, padding: '12px 18px', fontSize: 13 }}>{common.signin}</button>
+            <button type="button" onClick={() => go('login')} style={{ ...outlineBtn, padding: '12px 18px', fontSize: 13 }}>{common.signin}</button>
             <button type="button" onClick={() => go('quote')} style={{ ...primaryBtn, padding: '13px 20px', fontSize: 13 }}>{common.quote}</button>
           </div>
           <button type="button" onClick={() => setMenuOpen(v => !v)} aria-label="Menu"
@@ -897,7 +950,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
               })}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <button type="button" style={{ ...outlineBtn, padding: 15 }}>{common.signin}</button>
+              <button type="button" onClick={() => go('login')} style={{ ...outlineBtn, padding: 15 }}>{common.signin}</button>
               <button type="button" onClick={() => go('quote')} style={{ ...primaryBtn, padding: 15 }}>{common.quote}</button>
             </div>
           </div>
