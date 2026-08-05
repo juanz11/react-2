@@ -1,0 +1,23 @@
+{
+  "name": "react-2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:i18n": "mkdir -p public/i18n && cat i18n/en.js i18n/es.js i18n/zh-CN.js > public/i18n/all.js && find i18n -name '*.js' ! -name 'en.js' ! -name 'es.js' ! -name 'zh-CN.js' -print0 | sort -z | xargs -0 cat >> public/i18n/all.js",
+    "predev": "npm run build:i18n",
+    "prebuild": "npm run build:i18n",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^8",
+    "eslint-config-next": "^14.2.15"
+  }
+}
