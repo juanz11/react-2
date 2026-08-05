@@ -1,7 +1,7 @@
 (function(){ var root = window.TR3S_I18N = window.TR3S_I18N || {}; root.en = Object.assign(root.en || {}, {
   code:'en', label:'EN', name:'English',
   common:{ close:'Close', required:'Please complete the required fields.', invalidEmail:'Enter a valid email address.', loading:'Checking…', success:'Request received', submit:'Submit', explore:'Explore service', viewAll:'View all', placeholderNote:'Reference figures — pending operational confirmation.', signin:'Sign In', quote:'Request a Quote', track:'Track Shipment', lang:'Language' },
-  nav:{ home:'Home', services:'Services', track:'Tracking', quote:'Quote', pickup:'Pickup', coverage:'Coverage', how:'How it works', about:'About', contact:'Contact', faq:'FAQ' },
+  nav:{ home:'Home', services:'Services', track:'Tracking', quote:'Quote', pickup:'Pickup', coverage:'Coverage', how:'How it works', about:'About', contact:'Contact', faq:'FAQ', login:'Sign In' },
   home:{
     eyebrow:'Logistics Solutions · US · Puerto Rico · Dominican Republic',
     title:'Every route under control', sub:'We coordinate, transport and confirm your shipments with full visibility at every stage.',
@@ -135,6 +135,15 @@
         {q:'Can I ship perishables?',a:'Only on routes and conditions pre-approved by the operations team.'}
       ]}
     ]
+  },
+  log:{
+    title:'Sign In', sub:'Access your account to manage shipments, routes and documents.',
+    email:'Email address', emailPh:'name@company.com',
+    password:'Password', passwordPh:'••••••••',
+    remember:'Remember me', forgot:'Forgot password?',
+    signinBtn:'Sign In', noAccount:'No account?', createLink:'Create account',
+    errEmail:'Enter a valid email address.', errPass:'Password must be at least 8 characters.',
+    success:'Signed in. Welcome to TR3SLOG.'
   },
   foot:{
     tagline:'TR3SLOG connects routes, cargo and destinations through secure, visible and efficient logistics solutions.',

@@ -40,8 +40,8 @@ export const TONE = {
 
 export const card = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden' };
 export const sectionTitle = { fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 13, letterSpacing: '.06em', textTransform: 'uppercase' };
-export const ghostBtn = { padding: '9px 14px', border: `1.5px solid ${C.border}`, borderRadius: 9, background: C.white, color: C.blueDark, fontSize: 12, fontWeight: 600, cursor: 'pointer', font: 'inherit' };
-export const primaryBtn = { padding: '14px 22px', border: 'none', borderRadius: 11, background: C.blue, color: C.white, fontSize: 14, fontWeight: 600, cursor: 'pointer', font: 'inherit' };
+export const ghostBtn = { padding: '9px 14px', border: `1.5px solid ${C.border}`, borderRadius: 9, background: C.white, color: C.blueDark, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' };
+export const primaryBtn = { padding: '14px 22px', border: 'none', borderRadius: 11, background: C.blue, color: C.white, fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' };
 export const outlineBtn = { ...primaryBtn, background: C.white, border: `1.5px solid ${C.border}`, color: C.text };
 
 export const PILL_HDR = { es: 'Estado', en: 'Status', 'zh-CN': '状态' };

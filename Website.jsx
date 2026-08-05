@@ -27,7 +27,7 @@ const TECH_ICONS = [
 ];
 
 const NAV_KEYS = ['home', 'services', 'track', 'coverage', 'about', 'contact'];
-const ALL_KEYS = ['home', 'services', 'track', 'quote', 'pickup', 'coverage', 'how', 'about', 'contact', 'faq'];
+const ALL_KEYS = ['home', 'services', 'track', 'quote', 'pickup', 'coverage', 'how', 'about', 'contact', 'faq', 'login'];
 const TIMELINE_CURRENT = 3;
 const ERR_BORDER = '#E0A0A0';
 const INITIALS = ['US', 'PR', 'RD', 'VE'];
@@ -35,9 +35,10 @@ const INITIALS = ['US', 'PR', 'RD', 'VE'];
 const wrap = { maxWidth: 1240, margin: '0 auto' };
 const eyebrow = { fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', marginBottom: 12 };
 const labelStyle = { display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase', color: C.textSecondary, marginBottom: 8 };
-const field = invalid => ({ width: '100%', padding: '14px 15px', border: `1.5px solid ${invalid ? ERR_BORDER : C.border}`, borderRadius: 11, background: C.bg, fontSize: 15, color: C.navy, outline: 'none', font: 'inherit' });
+const field = invalid => ({ width: '100%', padding: '14px 15px', border: `1.5px solid ${invalid ? ERR_BORDER : C.border}`, borderRadius: 11, background: C.bg, fontSize: 15, color: C.navy, outline: 'none', fontFamily: 'inherit' });
 const h2Style = { fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 38, lineHeight: 1.16, letterSpacing: '-.02em', margin: 0 };
 const cardBox = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 18 };
+const linkBtn = { background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 600, color: C.blue, textDecoration: 'none' };
 
 function Icon({ spec, color, size = 20 }) {
   return (
@@ -98,7 +99,7 @@ function Chips({ items, selected, onPick }) {
         const on = selected === i;
         return (
           <button key={i} type="button" onClick={() => onPick(i)}
-            style={{ padding: '11px 15px', border: `1.5px solid ${on ? C.blue : C.border}`, borderRadius: 100, background: on ? 'rgba(8,124,240,.08)' : C.white, color: on ? C.blueDark : C.text, fontSize: 13, fontWeight: 600, cursor: 'pointer', font: 'inherit' }}>{l}</button>
+            style={{ padding: '11px 15px', border: `1.5px solid ${on ? C.blue : C.border}`, borderRadius: 100, background: on ? 'rgba(8,124,240,.08)' : C.white, color: on ? C.blueDark : C.text, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{l}</button>
         );
       })}
     </div>
@@ -109,6 +110,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
   const [lang, setLang] = useState(langProp || 'es');
   const [page, setPage] = useState(ALL_KEYS.indexOf(startPage) >= 0 ? startPage : 'home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const [code, setCode] = useState('');
   const [shownCode, setShownCode] = useState('TR3S-4587-8821');
@@ -132,6 +134,11 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
   const [contError, setContError] = useState('');
   const [contSent, setContSent] = useState(false);
 
+  const [lEmail, setLEmail] = useState('');
+  const [lPass, setLPass] = useState('');
+  const [lRemember, setLRemember] = useState(true);
+  const [lError, setLError] = useState('');
+
   const [faqOpen, setFaqOpen] = useState('0-0');
   const [legal, setLegal] = useState(null);
   const [toast, setToast] = useState('');
@@ -146,6 +153,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
   const trk = t.trk || {};
   const cov = t.cov || {};
   const foot = t.foot || {};
+  const log = t.log || {};
 
   useEffect(() => {
     if (langProp) return;
@@ -157,6 +165,14 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => () => { clearTimeout(toastRef.current); clearTimeout(loadRef.current); }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsMobile(window.innerWidth < 900);
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const showToast = useCallback(text => {
     setToast(text);
@@ -225,12 +241,12 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
     if (mobile) {
       return (
         <button key={k} type="button" onClick={() => go(k)}
-          style={{ background: 'none', border: 'none', textAlign: 'left', padding: '13px 0', borderBottom: `1px solid ${C.divider}`, cursor: 'pointer', fontSize: 16, fontWeight: 600, color: on ? C.navy : C.text, font: 'inherit' }}>{nav[k]}</button>
+          style={{ background: 'none', border: 'none', textAlign: 'left', padding: '13px 0', borderBottom: `1px solid ${C.divider}`, cursor: 'pointer', fontSize: 16, fontWeight: 600, color: on ? C.navy : C.text, fontFamily: 'inherit' }}>{nav[k]}</button>
       );
     }
     return (
       <button key={k} type="button" onClick={() => go(k)}
-        style={{ background: 'none', border: 'none', padding: '6px 0', cursor: 'pointer', fontSize: 14, fontWeight: on ? 600 : 500, color: on ? C.navy : C.text, borderBottom: `2px solid ${on ? C.blue : 'transparent'}`, font: 'inherit' }}>{nav[k]}</button>
+        style={{ background: 'none', border: 'none', padding: '6px 0', cursor: 'pointer', fontSize: 14, fontWeight: on ? 600 : 500, color: on ? C.navy : C.text, borderBottom: `2px solid ${on ? C.blue : 'transparent'}`, fontFamily: 'inherit' }}>{nav[k]}</button>
     );
   };
 
@@ -311,7 +327,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
                 <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                   <h3 style={{ fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 19, margin: 0 }}>{s.t}</h3>
                   <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: C.text }}>{s.d}</p>
-                  <button type="button" onClick={() => go('services')} style={{ marginTop: 'auto', alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13, fontWeight: 600, color: C.blue, font: 'inherit' }}>{common.explore} →</button>
+                  <button type="button" onClick={() => go('services')} style={{ marginTop: 'auto', alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13, fontWeight: 600, color: C.blue, fontFamily: 'inherit' }}>{common.explore} →</button>
                 </div>
               </div>
             ))}
@@ -819,6 +835,52 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
     );
   };
 
+  const loginPage = () => {
+    const lo = log;
+    const emailBad = !/\S+@\S+\.\S+/.test(lEmail);
+    const passBad = lPass.length < 8;
+    const onSubmit = () => {
+      if (emailBad) { setLError(lo.errEmail || common.invalidEmail); return; }
+      if (passBad) { setLError(lo.errPass || 'La contraseña debe tener al menos 8 caracteres.'); return; }
+      setLError('');
+      showToast(lo.success || 'Sesión iniciada');
+    };
+    return (
+      <div>
+        <DarkHeader title={lo.title || common.signin} sub={lo.sub} />
+        <section style={{ background: C.bg, padding: '56px 32px 96px' }}>
+          <div style={{ ...wrap, maxWidth: 460 }}>
+            <div style={{ ...cardBox, padding: 36 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                <label>
+                  <span style={labelStyle}>{lo.email || 'Correo electrónico'}</span>
+                  <input type="email" value={lEmail} onChange={e => setLEmail(e.target.value)} placeholder={lo.emailPh || 'nombre@empresa.com'} style={field(lError && emailBad)} />
+                </label>
+                <label>
+                  <span style={labelStyle}>{lo.password || 'Contraseña'}</span>
+                  <input type="password" value={lPass} onChange={e => setLPass(e.target.value)} placeholder={lo.passwordPh || '••••••••'} style={field(lError && passBad)} />
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 14, color: C.text }}>
+                    <input type="checkbox" checked={lRemember} onChange={e => setLRemember(e.target.checked)} style={{ width: 18, height: 18, accentColor: C.blue, cursor: 'pointer' }} />
+                    {lo.remember || 'Recordarme'}
+                  </label>
+                  <button type="button" onClick={() => go('contact')} style={{ ...linkBtn, marginLeft: 'auto' }}>{lo.forgot || '¿Olvidó su contraseña?'}</button>
+                </div>
+                {lError && <InlineError text={lError} />}
+                <button type="button" onClick={onSubmit} style={{ ...primaryBtn, padding: 16, marginTop: 4 }}>{lo.signinBtn || common.signin}</button>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', fontSize: 14, color: C.text }}>
+                  <span>{lo.noAccount || '¿No tiene cuenta?'}</span>
+                  <button type="button" onClick={() => go('contact')} style={linkBtn}>{lo.createLink || 'Crear cuenta'}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
   const faqPage = () => {
     const faq = t.faq || {};
     return (
@@ -836,7 +898,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
                     return (
                       <div key={qi} style={{ border: `1px solid ${C.border}`, borderRadius: 14, overflow: 'hidden' }}>
                         <button type="button" aria-expanded={open} onClick={() => setFaqOpen(open ? null : key)}
-                          style={{ width: '100%', textAlign: 'left', background: C.white, border: 'none', padding: '20px 22px', cursor: 'pointer', display: 'flex', gap: 16, alignItems: 'center', font: 'inherit' }}>
+                          style={{ width: '100%', textAlign: 'left', background: C.white, border: 'none', padding: '20px 22px', cursor: 'pointer', display: 'flex', gap: 16, alignItems: 'center', fontFamily: 'inherit' }}>
                           <span style={{ flex: 1, fontSize: 16, fontWeight: 600, color: C.navy }}>{q.q}</span>
                           <span style={{ fontSize: 20, color: C.blue, lineHeight: 1 }}>{open ? '−' : '+'}</span>
                         </button>
@@ -855,7 +917,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
 
   const pages = {
     home: homePage, services: servicesPage, track: trackPage, quote: quotePage, pickup: pickupPage,
-    coverage: coveragePage, how: howPage, about: aboutPage, contact: contactPage, faq: faqPage
+    coverage: coveragePage, how: howPage, about: aboutPage, contact: contactPage, faq: faqPage, login: loginPage
   };
 
   return (
@@ -863,23 +925,23 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
       <header style={{ position: 'sticky', top: 0, zIndex: 60, background: 'rgba(255,255,255,.96)', backdropFilter: 'blur(12px)', borderBottom: `1px solid ${C.border}` }}>
         <div style={{ ...wrap, padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 22 }}>
           <button type="button" onClick={() => go('home')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', flex: '0 0 auto', fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 20, color: C.navy, letterSpacing: '.02em' }}>TR3SLOG</button>
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 22, marginLeft: 'auto' }}>{NAV_KEYS.map(k => navButton(k, false))}</nav>
+          <nav style={{ display: isMobile ? 'none' : 'flex', alignItems: 'center', gap: 22, marginLeft: 'auto' }}>{NAV_KEYS.map(k => navButton(k, false))}</nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2, padding: 4, border: `1px solid ${C.border}`, borderRadius: 100, flex: '0 0 auto' }}>
             {LANGS.map(codeStr => {
               const on = codeStr === lang;
               const d = all[codeStr] || {};
               return (
                 <button key={codeStr} type="button" onClick={() => pickLang(codeStr)} title={d.name}
-                  style={{ padding: '7px 12px', border: 'none', borderRadius: 100, fontSize: 12, fontWeight: 600, cursor: 'pointer', background: on ? C.navy : 'transparent', color: on ? C.white : C.text, font: 'inherit' }}>{d.label || codeStr}</button>
+                  style={{ padding: '7px 12px', border: 'none', borderRadius: 100, fontSize: 12, fontWeight: 600, cursor: 'pointer', background: on ? C.navy : 'transparent', color: on ? C.white : C.text, fontFamily: 'inherit' }}>{d.label || codeStr}</button>
               );
             })}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' }}>
-            <button type="button" style={{ ...outlineBtn, padding: '12px 18px', fontSize: 13 }}>{common.signin}</button>
+          <div style={{ display: isMobile ? 'none' : 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' }}>
+            <button type="button" onClick={() => go('login')} style={{ ...outlineBtn, padding: '12px 18px', fontSize: 13 }}>{common.signin}</button>
             <button type="button" onClick={() => go('quote')} style={{ ...primaryBtn, padding: '13px 20px', fontSize: 13 }}>{common.quote}</button>
           </div>
           <button type="button" onClick={() => setMenuOpen(v => !v)} aria-label="Menu"
-            style={{ display: 'none', marginLeft: 'auto', alignItems: 'center', justifyContent: 'center', width: 46, height: 46, border: `1.5px solid ${C.border}`, borderRadius: 12, background: C.white, cursor: 'pointer', color: C.navy, flex: '0 0 auto' }}>
+            style={{ display: isMobile ? 'flex' : 'none', marginLeft: 'auto', alignItems: 'center', justifyContent: 'center', width: 46, height: 46, border: `1.5px solid ${C.border}`, borderRadius: 12, background: C.white, cursor: 'pointer', color: C.navy, flex: '0 0 auto' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
         </div>
@@ -892,12 +954,12 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
                 const d = all[codeStr] || {};
                 return (
                   <button key={codeStr} type="button" onClick={() => pickLang(codeStr)}
-                    style={{ flex: 1, padding: 13, border: `1.5px solid ${C.border}`, borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: on ? C.navy : C.white, color: on ? C.white : C.text, font: 'inherit' }}>{d.name || codeStr}</button>
+                    style={{ flex: 1, padding: 13, border: `1.5px solid ${C.border}`, borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: on ? C.navy : C.white, color: on ? C.white : C.text, fontFamily: 'inherit' }}>{d.name || codeStr}</button>
                 );
               })}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <button type="button" style={{ ...outlineBtn, padding: 15 }}>{common.signin}</button>
+              <button type="button" onClick={() => go('login')} style={{ ...outlineBtn, padding: 15 }}>{common.signin}</button>
               <button type="button" onClick={() => go('quote')} style={{ ...primaryBtn, padding: 15 }}>{common.quote}</button>
             </div>
           </div>
@@ -913,7 +975,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
           <p style={{ fontSize: 17, lineHeight: 1.6, color: '#C8D6EC', margin: '0 0 30px' }}>{home.ctaSub}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
             <button type="button" onClick={() => go('quote')} style={{ ...primaryBtn, padding: '16px 26px' }}>{home.ctaBtn1}</button>
-            <button type="button" onClick={() => go('contact')} style={{ padding: '16px 26px', background: 'transparent', border: '1.5px solid rgba(255,255,255,.4)', borderRadius: 11, color: C.white, fontSize: 14, fontWeight: 600, cursor: 'pointer', font: 'inherit' }}>{home.ctaBtn2}</button>
+            <button type="button" onClick={() => go('contact')} style={{ padding: '16px 26px', background: 'transparent', border: '1.5px solid rgba(255,255,255,.4)', borderRadius: 11, color: C.white, fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{home.ctaBtn2}</button>
           </div>
         </div>
       </section>
@@ -930,7 +992,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
                   const d = all[codeStr] || {};
                   return (
                     <button key={codeStr} type="button" onClick={() => pickLang(codeStr)}
-                      style={{ padding: '9px 14px', border: '1px solid rgba(255,255,255,.24)', borderRadius: 100, background: on ? C.blue : 'transparent', color: C.white, fontSize: 12, fontWeight: 600, cursor: 'pointer', font: 'inherit' }}>{d.label || codeStr}</button>
+                      style={{ padding: '9px 14px', border: '1px solid rgba(255,255,255,.24)', borderRadius: 100, background: on ? C.blue : 'transparent', color: C.white, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{d.label || codeStr}</button>
                   );
                 })}
               </div>
@@ -939,7 +1001,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
               <div style={{ fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: C.gold, marginBottom: 16 }}>{foot.colNav}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 11, alignItems: 'flex-start' }}>
                 {ALL_KEYS.slice(0, 6).map(k => (
-                  <button key={k} type="button" onClick={() => go(k)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 14, color: '#C8D6EC', font: 'inherit' }}>{nav[k]}</button>
+                  <button key={k} type="button" onClick={() => go(k)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 14, color: '#C8D6EC', fontFamily: 'inherit' }}>{nav[k]}</button>
                 ))}
               </div>
             </div>
@@ -947,7 +1009,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
               <div style={{ fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: C.gold, marginBottom: 16 }}>{foot.colServices}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 11, alignItems: 'flex-start' }}>
                 {services.map((s, i) => (
-                  <button key={i} type="button" onClick={() => go('services')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontSize: 14, color: '#C8D6EC', font: 'inherit' }}>{s.t}</button>
+                  <button key={i} type="button" onClick={() => go('services')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontSize: 14, color: '#C8D6EC', fontFamily: 'inherit' }}>{s.t}</button>
                 ))}
               </div>
             </div>
@@ -973,7 +1035,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
             <span style={{ fontSize: 12, color: '#8FA8CC' }}>{foot.rights}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: 18 }}>
               {['privacy', 'terms'].map(k => (
-                <button key={k} type="button" onClick={() => setLegal(k)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12, color: '#8FA8CC', font: 'inherit' }}>{foot[k]}</button>
+                <button key={k} type="button" onClick={() => setLegal(k)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12, color: '#8FA8CC', fontFamily: 'inherit' }}>{foot[k]}</button>
               ))}
             </div>
           </div>
@@ -985,7 +1047,7 @@ export default function Website({ startPage = 'home', dict = null, lang: langPro
           <div style={{ background: C.white, borderRadius: 18, maxWidth: 600, width: '100%', padding: 34, boxShadow: '0 40px 90px rgba(0,10,30,.4)' }}>
             <h3 style={{ fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 25, margin: '0 0 16px' }}>{((t.legal || {})[legal] || {}).t}</h3>
             <p style={{ fontSize: 15, lineHeight: 1.75, color: C.text, margin: '0 0 26px' }}>{((t.legal || {})[legal] || {}).b}</p>
-            <button type="button" onClick={() => setLegal(null)} style={{ padding: '14px 24px', background: C.navy, border: 'none', borderRadius: 11, color: C.white, fontSize: 13, fontWeight: 600, cursor: 'pointer', font: 'inherit' }}>{common.close}</button>
+            <button type="button" onClick={() => setLegal(null)} style={{ padding: '14px 24px', background: C.navy, border: 'none', borderRadius: 11, color: C.white, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{common.close}</button>
           </div>
         </div>
       )}

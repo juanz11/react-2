@@ -1,7 +1,7 @@
 (function(){ var root = window.TR3S_I18N = window.TR3S_I18N || {}; root.es = Object.assign(root.es || {}, {
   code:'es', label:'ES', name:'Español',
   common:{ close:'Cerrar', required:'Complete los campos requeridos.', invalidEmail:'Ingrese un correo electrónico válido.', loading:'Consultando…', success:'Solicitud recibida', submit:'Enviar', explore:'Ver servicio', viewAll:'Ver todo', placeholderNote:'Cifras de referencia — pendientes de confirmación operacional.', signin:'Iniciar sesión', quote:'Solicitar cotización', track:'Rastrear envío', lang:'Idioma' },
-  nav:{ home:'Inicio', services:'Servicios', track:'Rastreo', quote:'Cotización', pickup:'Recogido', coverage:'Cobertura', how:'Cómo funciona', about:'Nosotros', contact:'Contacto', faq:'Preguntas' },
+  nav:{ home:'Inicio', services:'Servicios', track:'Rastreo', quote:'Cotización', pickup:'Recogido', coverage:'Cobertura', how:'Cómo funciona', about:'Nosotros', contact:'Contacto', faq:'Preguntas', login:'Iniciar sesión' },
   home:{
     eyebrow:'Logistics Solutions · EE. UU. · Puerto Rico · República Dominicana',
     title:'Cada ruta bajo control', sub:'Coordinamos, transportamos y confirmamos sus envíos con visibilidad completa en cada etapa.',
@@ -135,6 +135,15 @@
         {q:'¿Puedo enviar productos perecederos?',a:'Solo en rutas y condiciones aprobadas previamente por el equipo de operaciones.'}
       ]}
     ]
+  },
+  log:{
+    title:'Iniciar sesión', sub:'Acceda a su cuenta para gestionar envíos, rutas y documentos.',
+    email:'Correo electrónico', emailPh:'nombre@empresa.com',
+    password:'Contraseña', passwordPh:'••••••••',
+    remember:'Recordarme', forgot:'¿Olvidó su contraseña?',
+    signinBtn:'Iniciar sesión', noAccount:'¿No tiene cuenta?', createLink:'Crear cuenta',
+    errEmail:'Ingrese un correo electrónico válido.', errPass:'La contraseña debe tener al menos 8 caracteres.',
+    success:'Sesión iniciada. Bienvenido a TR3SLOG.'
   },
   foot:{
     tagline:'TR3SLOG conecta rutas, mercancías y destinos mediante soluciones logísticas seguras, visibles y eficientes.',
